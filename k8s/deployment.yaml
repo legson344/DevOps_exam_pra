@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: duhigure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: duhigure
+  template:
+    metadata:
+      labels:
+        app: duhigure
+    spec:
+      containers:
+        - name: duhigure
+          image: duhigure:production
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
